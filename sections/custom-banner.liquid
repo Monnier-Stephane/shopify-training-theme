@@ -1,0 +1,78 @@
+<div class="kamea-blocks">
+  <h2 class="kamea-blocks__title">
+    {{ section.settings.section_title }}
+  </h2>
+
+  <div class="kamea-blocks__grid">
+    {% for block in section.blocks %}
+      <div class="kamea-blocks__card">
+  {% if block.settings.image != blank %}
+    <img
+      class="kamea-blocks__image"
+      src="{{ block.settings.image | image_url: width: 600 }}"
+      alt="{{ block.settings.image.alt | escape }}"
+      loading="lazy"
+      width="600"
+      height="400"
+    >
+  {% endif %}
+
+  {% if block.settings.title != blank %}
+    <h3 class="kamea-blocks__card-title">{{ block.settings.title }}</h3>
+  {% endif %}
+
+  {% if block.settings.text != blank %}
+    <p class="kamea-blocks__card-text">{{ block.settings.text }}</p>
+  {% endif %}
+
+  {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+    <a class="kamea-blocks__button" href="{{ block.settings.button_link }}">
+      {{ block.settings.button_label }}
+    </a>
+  {% endif %}
+  
+</div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Blocks Kamea",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Titre de la section",
+      "default": "Nos avantages"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Carte",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titre" },
+        { "type": "textarea", "id": "text", "label": "Texte" },
+        {
+  "type": "image_picker",
+  "id": "image",
+  "label": "Image"
+},
+{
+  "type": "text",
+  "id": "button_label",
+  "label": "Texte du bouton",
+  "default": "En savoir plus"
+},
+{
+  "type": "url",
+  "id": "button_link",
+  "label": "Lien du bouton"
+}
+      ]
+    }
+  ],
+  "presets": [{ "name": "Custom Blocks Kamea" }]
+}
+{% endschema %}

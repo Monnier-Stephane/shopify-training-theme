@@ -1,0 +1,72 @@
+<div class="kamea-featured">
+  {% if section.settings.title != blank %}
+    <h2 class="kamea-featured__title">{{ section.settings.title }}</h2>
+  {% endif %}
+
+  {% if section.settings.collection != blank %}
+    {% assign chosen_collection = collections[section.settings.collection] %}
+
+    {% if chosen_collection != blank and chosen_collection.products_count > 0 %}
+      <div class="kamea-featured__grid">
+        {% for product in chosen_collection.products limit: section.settings.limit %}
+          <div class="kamea-featured__card">
+            <a href="{{ product.url }}" class="kamea-featured__link">
+              {% if product.featured_image %}
+                <img
+                  class="kamea-featured__image"
+                  src="{{ product.featured_image | image_url: width: 600 }}"
+                  alt="{{ product.featured_image.alt | escape }}"
+                  loading="lazy"
+                  width="600"
+                  height="600"
+                >
+              {% endif %}
+
+              <div class="kamea-featured__meta">
+                <h3 class="kamea-featured__product-title">{{ product.title }}</h3>
+                <p class="kamea-featured__price">{{ product.price | money }}</p>
+              </div>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>La collection sélectionnée ne contient aucun produit.</p>
+    {% endif %}
+  {% else %}
+    <p>Sélectionne une collection dans les paramètres de la section.</p>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Featured Products Kamea",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Produits à la une"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Choisir une collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Nombre de produits",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products Kamea"
+    }
+  ]
+}
+{% endschema %}
